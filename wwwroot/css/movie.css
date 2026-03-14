@@ -1,0 +1,96 @@
+/* Movie Carousel Styling */
+.hero-section {
+    margin-top: -1rem;
+}
+
+.carousel-item img {
+    height: 500px;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+.carousel-caption {
+    bottom: 5rem;
+    padding: 2rem;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+}
+
+/* Movie Card Styling */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.card img {
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+/* Movie Details Page */
+.badge {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Seat Selection Styling */
+.seat-map {
+    margin: 0 auto;
+}
+
+.seat-row-label {
+    width: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.seat {
+    width: 30px;
+    height: 30px;
+    margin: 3px;
+    border-radius: 5px;
+    background-color: #6c757d;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.seat:hover:not(.seat-booked) {
+    transform: scale(1.1);
+}
+
+.seat-selected {
+    background-color: #0d6efd;
+}
+
+.seat-booked {
+    background-color: #dc3545;
+    cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .carousel-item img {
+        height: 300px;
+    }
+    
+    .carousel-caption {
+        bottom: 1rem;
+        padding: 1rem;
+    }
+    
+    .carousel-caption h2 {
+        font-size: 1.5rem;
+    }
+}

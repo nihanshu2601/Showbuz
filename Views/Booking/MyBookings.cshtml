@@ -1,0 +1,207 @@
+@model List<showbudz.Models.Booking>
+@{
+    ViewData["Title"] = "My Bookings";
+    var movies = (List<showbudz.Models.Movie>)ViewBag.Movies;
+    var userName = Context.Session.GetString("UserName") ?? "";
+}
+
+<div class="container my-5">
+    <h1 class="section-title">My <span style="color:var(--gold)">Bookings</span></h1>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-bookings">
+            <i class="bi bi-ticket-perforated" style="font-size:3.5rem;color:var(--text-muted);display:block;margin-bottom:1rem;"></i>
+            <h5 style="color:var(--text-muted);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;">No Bookings Yet</h5>
+            <p style="color:var(--text-muted);margin-bottom:1.5rem;">You haven't booked any tickets yet.</p>
+            <a asp-controller="Movie" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-camera-reels me-1"></i>Browse Movies
+            </a>
+        </div>
+    }
+    else
+    {
+        <p style="color:var(--text-muted);text-align:center;margin-bottom:2rem;">
+            Welcome back, <strong style="color:var(--gold)">@userName</strong> — you have <strong style="color:var(--gold)">@Model.Count</strong> booking@(Model.Count != 1 ? "s" : "").
+        </p>
+
+        <div class="row g-4">
+            @foreach (var booking in Model)
+            {
+                var movie = movies.FirstOrDefault(m => m.Id == booking.MovieId);
+                var movieTitle = movie?.Title ?? "Unknown Movie";
+                var movieImg = movie?.ImageUrl ?? "";
+                var seatList = booking.Seats.Split(',').Select(s => s.Trim()).ToList();
+                var bookingDate = DateTime.TryParse(booking.ShowDate, out var parsedDate)
+                    ? parsedDate.ToString("dddd, MMMM d, yyyy")
+                    : booking.ShowDate;
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="booking-ticket">
+                        <!-- Movie Image Strip -->
+                        <div class="ticket-img-wrap">
+                            <img src="@movieImg" alt="@movieTitle"
+                                 onerror="this.src='https://via.placeholder.com/400x160/12121a/e8b84b?text=@Uri.EscapeDataString(movieTitle)'">
+                            <div class="ticket-img-overlay">
+                                <span class="ticket-id">#@booking.Id.ToString("D4")</span>
+                            </div>
+                        </div>
+                        <!-- Ticket Body -->
+                        <div class="ticket-body">
+                            <h5 class="ticket-title">@movieTitle</h5>
+                            <div class="ticket-row">
+                                <span><i class="bi bi-calendar3 me-1"></i>Date</span>
+                                <span>@bookingDate</span>
+                            </div>
+                            <div class="ticket-row">
+                                <span><i class="bi bi-clock me-1"></i>Time</span>
+                                <span>@booking.ShowTime</span>
+                            </div>
+                            <div class="ticket-row">
+                                <span><i class="bi bi-grid-3x3 me-1"></i>Seats</span>
+                                <span>
+                                    @foreach (var seat in seatList)
+                                    {
+                                        <span class="seat-chip">@seat</span>
+                                    }
+                                </span>
+                            </div>
+                            <div class="ticket-divider">
+                                <span class="ticket-hole left"></span>
+                                <span class="ticket-dots"></span>
+                                <span class="ticket-hole right"></span>
+                            </div>
+                            <div class="ticket-total">
+                                <span>Total Paid</span>
+                                <span class="ticket-price">$@booking.TotalPrice.ToString("F2")</span>
+                            </div>
+                            <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.5rem;">
+                                Booked on @booking.CreatedAt.ToLocalTime().ToString("MMM d, yyyy h:mm tt")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-controller="Movie" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>Book More Tickets
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+    .empty-bookings {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .booking-ticket {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .booking-ticket:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+        border-color: var(--gold);
+    }
+    .ticket-img-wrap {
+        position: relative;
+        height: 140px;
+        overflow: hidden;
+    }
+    .ticket-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.5);
+    }
+    .ticket-img-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+        padding: 0.8rem 1rem;
+    }
+    .ticket-id {
+        background: var(--gold);
+        color: #000;
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+    }
+    .ticket-body {
+        padding: 1.2rem;
+    }
+    .ticket-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+        color: var(--text-primary);
+        margin-bottom: 0.9rem;
+    }
+    .ticket-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
+    .ticket-row span:last-child { color: var(--text-primary); text-align: right; }
+    .seat-chip {
+        background: rgba(232,184,75,0.12);
+        color: var(--gold);
+        border: 1px solid rgba(232,184,75,0.3);
+        font-size: 0.75rem;
+        padding: 0.1rem 0.45rem;
+        border-radius: 3px;
+        display: inline-block;
+        margin-left: 0.2rem;
+        font-weight: 600;
+    }
+    .ticket-divider {
+        display: flex;
+        align-items: center;
+        margin: 1rem 0;
+        position: relative;
+    }
+    .ticket-dots {
+        flex: 1;
+        border-top: 2px dashed var(--card-border);
+        margin: 0 0.5rem;
+    }
+    .ticket-hole {
+        width: 14px;
+        height: 14px;
+        background: var(--dark-bg);
+        border-radius: 50%;
+        border: 1px solid var(--card-border);
+        flex-shrink: 0;
+    }
+    .ticket-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+    }
+    .ticket-price {
+        color: var(--gold);
+        font-size: 1.1rem;
+    }
+</style>

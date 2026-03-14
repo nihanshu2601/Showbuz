@@ -1,0 +1,27 @@
+[os]
+# [dot]net
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Visual Studio Code
+.vscode/
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Secrets and Dev settings
+appsettings.Development.json
+appsettings.Local.json
+secrets.json

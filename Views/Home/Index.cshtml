@@ -1,0 +1,74 @@
+@{
+    ViewData["Title"] = "Home";
+}
+@model IEnumerable<showbudz.Models.Movie>
+
+<div class="hero-section mb-5">
+    <div id="movieCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="/images/movies/avengers.jpg" alt="Avengers: Endgame"
+                     onerror="this.src='https://via.placeholder.com/1200x520/12121a/e8b84b?text=Avengers+Endgame'">
+                <div class="carousel-caption">
+                    <h2>Avengers: Endgame</h2>
+                    <p>The epic conclusion to the Infinity Saga</p>
+                    <a asp-controller="Movie" asp-action="Details" asp-route-id="1" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="/images/movies/batman.jpg" alt="The Batman"
+                     onerror="this.src='https://via.placeholder.com/1200x520/12121a/e8b84b?text=The+Batman'">
+                <div class="carousel-caption">
+                    <h2>The Batman</h2>
+                    <p>Vengeance has arrived in Gotham</p>
+                    <a asp-controller="Movie" asp-action="Details" asp-route-id="2" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="/images/movies/joker.jpg" alt="Joker"
+                     onerror="this.src='https://via.placeholder.com/1200x520/12121a/e8b84b?text=Joker'">
+                <div class="carousel-caption">
+                    <h2>Joker</h2>
+                    <p>Put on a happy face</p>
+                    <a asp-controller="Movie" asp-action="Details" asp-route-id="3" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#movieCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#movieCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span><span class="visually-hidden">Next</span>
+        </button>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="section-title">Now <span style="color:var(--gold)">Showing</span></h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var movie in Model)
+        {
+            <div class="col">
+                <div class="movie-card">
+                    <img src="@movie.ImageUrl" alt="@movie.Title"
+                         onerror="this.src='https://via.placeholder.com/400x310/12121a/e8b84b?text=@Uri.EscapeDataString(movie.Title)'">
+                    <div class="card-body">
+                        <div class="genre-tag">@movie.Genre.Split(',')[0].Trim()</div>
+                        <h5 class="card-title">@movie.Title</h5>
+                        <p class="card-text text-truncate">@movie.Description</p>
+                        <p class="card-text" style="color:var(--text-muted);font-size:0.82rem;">@movie.Duration min &bull; @movie.ReleaseDate.Year</p>
+                        <p class="price-tag">$@movie.Price</p>
+                    </div>
+                    <div class="card-footer">
+                        <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id" class="btn btn-primary w-100">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
